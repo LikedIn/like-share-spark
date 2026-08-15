@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { APP_LOGIN_URL, APP_PRICING_URL } from "@/lib/links";
 
 const RECENT_SIGNUPS = [
   {
@@ -441,13 +442,16 @@ const Index = () => {
           {/* CTA Button */}
           <div className="mt-16 text-center">
             <Button
+              asChild
               size="lg"
               className="bg-[#0077B5] hover:bg-[#0077B5]/90 text-white text-lg px-8 py-6 rounded-xl transform hover:scale-105 transition-all duration-200 shadow-lg"
             >
-              Start Growing Your LinkedIn Now →
-              <span className="absolute -top-3 -right-3 bg-red-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">
-                100 Free Likes
-              </span>
+              <a href={APP_LOGIN_URL}>
+                Start Growing Your LinkedIn Now →
+                <span className="absolute -top-3 -right-3 bg-red-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">
+                  100 Free Likes
+                </span>
+              </a>
             </Button>
           </div>
         </div>
@@ -660,8 +664,11 @@ const Index = () => {
                   <span>Community support</span>
                 </li>
               </ul>
-              <Button className="w-full bg-green-500 hover:bg-green-600 text-white">
-                Start Free with LinkedIn →
+              <Button
+                asChild
+                className="w-full bg-green-500 hover:bg-green-600 text-white"
+              >
+                <a href={APP_LOGIN_URL}>Start Free with LinkedIn →</a>
               </Button>
             </div>
 
@@ -704,8 +711,11 @@ const Index = () => {
                   <span>Priority support</span>
                 </li>
               </ul>
-              <Button className="w-full bg-white text-[#0077B5] hover:bg-gray-100">
-                Get Started →
+              <Button
+                asChild
+                className="w-full bg-white text-[#0077B5] hover:bg-gray-100"
+              >
+                <a href={APP_PRICING_URL}>Get Started →</a>
               </Button>
             </div>
 
@@ -752,8 +762,11 @@ const Index = () => {
                   <span>Custom integration</span>
                 </li>
               </ul>
-              <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
-                Upgrade to Pro →
+              <Button
+                asChild
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white"
+              >
+                <a href={APP_PRICING_URL}>Upgrade to Pro →</a>
               </Button>
             </div>
           </div>
@@ -838,10 +851,13 @@ const Index = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
+                asChild
                 size="lg"
                 className="bg-white text-[#0077B5] hover:bg-gray-100 transform hover:scale-105 transition-all duration-200 shadow-lg"
               >
-                Start Growing Free <ArrowRight className="ml-2" />
+                <a href={APP_LOGIN_URL}>
+                  Start Growing Free <ArrowRight className="ml-2" />
+                </a>
               </Button>
             </div>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
