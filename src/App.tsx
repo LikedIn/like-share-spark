@@ -41,6 +41,14 @@ const ScrollToTop = () => {
       left: 0,
       behavior: "instant", // Use instant instead of smooth for a better UX on route changes
     });
+
+    const canonical = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]'
+    );
+
+    if (canonical) {
+      canonical.href = new URL(pathname, "https://likedin.shop").toString();
+    }
   }, [pathname]);
 
   return null;

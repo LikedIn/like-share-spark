@@ -1,6 +1,7 @@
 import { type FC } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Shield, Gift } from "lucide-react";
+import { APP_LOGIN_URL, APP_PRICING_URL } from "@/lib/links";
 
 const PricingSection: FC = () => {
   return (
@@ -61,9 +62,11 @@ const PricingSection: FC = () => {
                 <span>No credit card required</span>
               </li>
             </ul>
-            <Button className="w-full bg-green-500 hover:bg-green-600 text-white"
-                    onClick={() => window.location.href = "https://app.likedin.shop/login"}>
-              Start Free Now →
+            <Button
+              asChild
+              className="w-full bg-green-500 hover:bg-green-600 text-white"
+            >
+              <a href={APP_LOGIN_URL}>Start Free Now →</a>
             </Button>
           </div>
 
@@ -106,9 +109,11 @@ const PricingSection: FC = () => {
                 <span>Choose high quality accounts</span>
               </li>
             </ul>
-            <Button className="w-full bg-white text-[#0077B5] hover:bg-gray-100"
-                    onClick={() => window.location.href = "https://app.likedin.shop/login"}>
-              Get Started →
+            <Button
+              asChild
+              className="w-full bg-white text-[#0077B5] hover:bg-gray-100"
+            >
+              <a href={APP_PRICING_URL}>Get Started →</a>
             </Button>
           </div>
 
@@ -155,9 +160,11 @@ const PricingSection: FC = () => {
                 <span>Choose high quality accounts (1000+ connections)</span>
               </li>
             </ul>
-            <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white"
-                    onClick={() => window.location.href = "https://app.likedin.shop/login"}>
-              Upgrade to Pro →
+            <Button
+              asChild
+              className="w-full bg-purple-600 hover:bg-purple-700 text-white"
+            >
+              <a href={APP_PRICING_URL}>Upgrade to Pro →</a>
             </Button>
           </div>
         </div>

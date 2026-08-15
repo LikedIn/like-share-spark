@@ -1,6 +1,8 @@
 import { type FC } from 'react';
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Shield, Users } from "lucide-react";
+import { Link } from "react-router-dom";
+import { APP_LOGIN_URL, APP_PRICING_URL } from "@/lib/links";
 
 const FAQ_ITEMS = [
   {
@@ -70,9 +72,11 @@ const Pricing: FC = () => {
                   <span>No credit card needed</span>
                 </li>
               </ul>
-              <Button className="w-full bg-green-500 hover:bg-green-600 text-white"
-                      onClick={() => window.location.href = "https://app.likedin.shop/login"}>
-                Start Free Now →
+              <Button
+                asChild
+                className="w-full bg-green-500 hover:bg-green-600 text-white"
+              >
+                <a href={APP_LOGIN_URL}>Start Free Now →</a>
               </Button>
             </div>
 
@@ -108,9 +112,11 @@ const Pricing: FC = () => {
                   <span>Choose high quality accounts</span>
                 </li>
               </ul>
-              <Button className="w-full bg-white text-[#0077B5] hover:bg-gray-100"
-                      onClick={() => window.location.href = "https://app.likedin.shop/login"}>
-                Get Started →
+              <Button
+                asChild
+                className="w-full bg-white text-[#0077B5] hover:bg-gray-100"
+              >
+                <a href={APP_PRICING_URL}>Get Started →</a>
               </Button>
             </div>
 
@@ -146,9 +152,11 @@ const Pricing: FC = () => {
                   <span>Choose high quality accounts (1000+ connections)</span>
                 </li>
               </ul>
-              <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white"
-                      onClick={() => window.location.href = "https://app.likedin.shop/login"}>
-                Upgrade to Pro →
+              <Button
+                asChild
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white"
+              >
+                <a href={APP_PRICING_URL}>Upgrade to Pro →</a>
               </Button>
             </div>
           </div>
@@ -197,9 +205,11 @@ const Pricing: FC = () => {
 
             <div className="mt-12 text-center">
               <p className="text-gray-600 mb-4">Still have questions?</p>
-              <Button variant="outline" className="group">
-                Contact Support
-                <CheckCircle2 className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              <Button asChild variant="outline" className="group">
+                <Link to="/contact">
+                  Contact Support
+                  <CheckCircle2 className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </Button>
             </div>
           </div>
@@ -217,12 +227,15 @@ const Pricing: FC = () => {
               Join 50,000+ professionals already using LikedIn to increase their reach.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-[#0077B5] hover:bg-[#0077B5]/90 text-white"
-                      onClick={() => window.location.href = "https://app.likedin.shop/login"}>
-                Start Free Trial →
+              <Button
+                asChild
+                size="lg"
+                className="bg-[#0077B5] hover:bg-[#0077B5]/90 text-white"
+              >
+                <a href={APP_LOGIN_URL}>Start Free Trial →</a>
               </Button>
-              <Button size="lg" variant="outline">
-                View Documentation
+              <Button asChild size="lg" variant="outline">
+                <Link to="/help">View Documentation</Link>
               </Button>
             </div>
           </div>

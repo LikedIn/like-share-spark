@@ -1,25 +1,29 @@
-import { type FC, useState, useEffect } from "react";
+import { type FC, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Mail,
   Clock,
   Send,
   CheckCircle2,
-  X,
   Headphones,
   Globe2,
 } from "lucide-react";
 import emailjs from "@emailjs/browser";
+import { Link } from "react-router-dom";
+
+const SUPPORT_EMAIL = "support@likedin.shop";
+const EMAILJS_CONFIG = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_zmc5hpy",
+  templateId:
+    import.meta.env.VITE_EMAILJS_CONTACT_TEMPLATE_ID || "template_lt65kls",
+  publicKey:
+    import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "jhJk7b-5uZVgjrn-v",
+} as const;
 
 const Contact: FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  // Initialize EmailJS
-  useEffect(() => {
-    emailjs.init("jhJk7b-5uZVgjrn-v");
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -31,21 +35,24 @@ const Contact: FC = () => {
 
     try {
       await emailjs.send(
-        "service_zmc5hpy",
-        "template_lt65kls",
+        EMAILJS_CONFIG.serviceId,
+        EMAILJS_CONFIG.templateId,
         {
           from_name: formData.get("name"),
           from_email: formData.get("email"),
           message: formData.get("message"),
           to_email: "jaumepuigturon4@gmail.com",
         },
-        "jhJk7b-5uZVgjrn-v"
+        { publicKey: EMAILJS_CONFIG.publicKey }
       );
 
       setIsSubmitted(true);
       form.reset();
     } catch (err) {
-      setError("Something went wrong. Please try again later.");
+      console.error("EmailJS contact submission failed", err);
+      setError(
+        "We couldn't send your message. Please email our support team directly instead."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -201,7 +208,20 @@ const Contact: FC = () => {
                     />
                   </div>
 
-                  {error && <div className="text-red-500 text-sm">{error}</div>}
+                  {error && (
+                    <div
+                      role="alert"
+                      className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+                    >
+                      {error}{" "}
+                      <a
+                        href={`mailto:${SUPPORT_EMAIL}`}
+                        className="font-semibold underline"
+                      >
+                        {SUPPORT_EMAIL}
+                      </a>
+                    </div>
+                  )}
 
                   <Button
                     type="submit"
@@ -220,13 +240,13 @@ const Contact: FC = () => {
 
                   <p className="text-center text-sm text-gray-500 mt-4">
                     By submitting this form, you agree to our{" "}
-                    <a href="#" className="text-[#0077B5] hover:underline">
+                    <Link to="/privacy" className="text-[#0077B5] hover:underline">
                       Privacy Policy
-                    </a>{" "}
+                    </Link>{" "}
                     and{" "}
-                    <a href="#" className="text-[#0077B5] hover:underline">
+                    <Link to="/terms" className="text-[#0077B5] hover:underline">
                       Terms of Service
-                    </a>
+                    </Link>
                     .
                   </p>
                 </form>
